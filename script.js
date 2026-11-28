@@ -52,11 +52,25 @@ const musics = [
 // LES PHOTOS (À PERSONNALISER PLUS TARD)
 // ==========================================
 
+
 const photos = [
-    "Photo 1 (à ajouter)",
-    "Photo 2 (à ajouter)",
-    "Photo 3 (à ajouter)"
+    {
+        id: "photo-1",
+        title: "Photo 1",
+        src: "images/photo1.jpg"
+    },
+    {
+        id: "photo-2",
+        title: "Photo 2",
+        src: "images/photo2.jpg"
+    },
+    {
+        id: "photo-3",
+        title: "Photo 3",
+        src: "images/photo3.jpg"
+    }
 ];
+
 
 
 // ==========================================
@@ -461,37 +475,61 @@ function render() {
 
     // QUESTION AVEC LES TROIS PHOTOS
 
+
     else if (question.type === "photo") {
 
         const wrapper = document.createElement("div");
-
         wrapper.className = "photo-grid";
 
-        photos.forEach(option => {
+        photos.forEach(photo => {
 
             const label = document.createElement("label");
+            label.className = "photo-card";
 
-            label.className = "option photo-option";
+            // Sélection de la photo
 
             const radio = document.createElement("input");
 
             radio.type = "radio";
             radio.name = "choice";
-            radio.value = option;
-            radio.checked = value === option;
+            radio.value = photo.id;
+            radio.checked = value === photo.id;
 
             radio.onchange = () => {
 
-                answers[index] = option;
+                answers[index] = photo.id;
                 save();
 
             };
 
-            const text = document.createElement("span");
+            // Cadre carré de la photo
 
-            text.textContent = option;
+            const frame = document.createElement("span");
+            frame.className = "photo-frame";
 
-            label.append(radio, text);
+            // Affichage de la photo
+
+            const img = document.createElement("img");
+
+            img.src = photo.src;
+            img.alt = photo.title;
+
+            // Petit cœur de sélection
+
+            const heart = document.createElement("span");
+
+            heart.className = "photo-heart";
+            heart.textContent = "♥";
+
+            // Titre sous la photo
+
+            const title = document.createElement("strong");
+
+            title.className = "photo-title";
+            title.textContent = photo.title;
+
+            frame.append(img, heart);
+            label.append(radio, frame, title);
             wrapper.append(label);
 
         });
@@ -503,11 +541,12 @@ function render() {
         note.className = "note";
 
         note.textContent =
-            "Les trois vraies photos seront ajoutées plus tard.";
+            "Choisis celle qui représente le mieux notre histoire ♡";
 
         root.append(note);
 
     }
+
 
     // Boutons de navigation
 
@@ -553,6 +592,34 @@ function summary() {
     root.replaceChildren();
 
     questions.forEach((question, i) => {
+
+
+        // Ajouter la photo choisie au récapitulatif
+
+        if (question.type === "photo") {
+
+            const photo = photos.find(p => p.id === value);
+
+            if (photo) {
+
+                content.textContent = photo.title;
+
+                const img = document.createElement("img");
+
+                img.src = photo.src;
+                img.alt = photo.title;
+                img.className = "summary-photo";
+
+                entry.append(img);
+
+            } else {
+
+                content.textContent = "Non renseigné";
+
+            }
+
+        }
+
 
         const entry = document.createElement("div");
 
