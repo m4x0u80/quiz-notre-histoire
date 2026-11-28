@@ -280,3 +280,139 @@ footer {
         font-size: 34px
     }
 }
+
+.music-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px
+}
+
+.music-card {
+    min-width: 0;
+    text-align: center
+}
+
+.music-choice {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    cursor: pointer;
+    position: relative
+}
+
+.music-choice input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px
+}
+
+.music-cover {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    border-radius: 15px;
+    background: #ead0da;
+    color: #a95673;
+    font-size: clamp(24px, 7vw, 54px);
+    border: 3px solid transparent;
+    overflow: hidden;
+    transition: transform .2s, border-color .2s
+}
+
+.music-card:nth-child(2) .music-cover {
+    background: #dce4dc;
+    color: #637e6a
+}
+
+.music-card:nth-child(3) .music-cover {
+    background: #e4dbea;
+    color: #80648e
+}
+
+.music-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    inset: 0
+}
+
+.music-choice:hover .music-cover {
+    transform: scale(1.035)
+}
+
+.music-choice:has(input:checked) .music-cover {
+    border-color: #c77590
+}
+
+.music-choice:has(input:focus-visible) .music-cover {
+    outline: 2px solid #a95673;
+    outline-offset: 3px
+}
+
+.music-heart {
+    display: none;
+    position: absolute;
+    right: 5px;
+    top: 5px;
+    background: white;
+    color: #c77590;
+    border-radius: 50%;
+    font-size: 16px;
+    width: 26px;
+    height: 26px;
+    line-height: 26px
+}
+
+.music-choice:has(input:checked) .music-heart {
+    display: block
+}
+
+.music-choice strong,
+.music-choice small {
+    overflow-wrap: anywhere
+}
+
+.music-choice small {
+    color: #856b76
+}
+
+.music-play {
+    margin-top: 8px;
+    border: 1px solid #e5cbd3;
+    border-radius: 999px;
+    background: white;
+    color: #a95673;
+    padding: 6px;
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer
+}
+
+.summary-cover {
+    width: 100px;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-top: 8px
+}
+
+@media(max-width:480px) {
+    .music-grid {
+        gap: 7px
+    }
+
+    .music-choice strong {
+        font-size: 12px
+    }
+
+    .music-choice small {
+        font-size: 10px
+    }
+
+    .music-play {
+        font-size: 10px
+    }
+}
