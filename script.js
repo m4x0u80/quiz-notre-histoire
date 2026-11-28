@@ -583,6 +583,7 @@ function dateText(value) {
 // RÉCAPITULATIF FINAL
 // ==========================================
 
+
 function summary() {
 
     stopMusic();
@@ -592,34 +593,6 @@ function summary() {
     root.replaceChildren();
 
     questions.forEach((question, i) => {
-
-
-        // Ajouter la photo choisie au récapitulatif
-
-        if (question.type === "photo") {
-
-            const photo = photos.find(p => p.id === value);
-
-            if (photo) {
-
-                content.textContent = photo.title;
-
-                const img = document.createElement("img");
-
-                img.src = photo.src;
-                img.alt = photo.title;
-                img.className = "summary-photo";
-
-                entry.append(img);
-
-            } else {
-
-                content.textContent = "Non renseigné";
-
-            }
-
-        }
-
 
         const entry = document.createElement("div");
 
@@ -639,6 +612,7 @@ function summary() {
                 : value || "Non renseigné";
 
         entry.append(title, content);
+
 
         // Ajouter le titre et la pochette musicale
 
@@ -670,6 +644,34 @@ function summary() {
 
         }
 
+
+        // Ajouter la photo choisie au récapitulatif
+
+        if (question.type === "photo") {
+
+            const photo = photos.find(p => p.id === value);
+
+            if (photo) {
+
+                content.textContent = photo.title;
+
+                const img = document.createElement("img");
+
+                img.src = photo.src;
+                img.alt = photo.title;
+                img.className = "summary-photo";
+
+                entry.append(img);
+
+            } else {
+
+                content.textContent = "Non renseigné";
+
+            }
+
+        }
+
+
         root.append(entry);
 
     });
@@ -677,6 +679,7 @@ function summary() {
     show("result");
 
 }
+
 
 
 // ==========================================
