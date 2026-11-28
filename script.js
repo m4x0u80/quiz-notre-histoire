@@ -62,12 +62,12 @@ const photos = [
     {
         id: "photo-2",
         title: "Photo 2",
-        src: "images/photo2.jpg"
+        src: "images/photo2.jpeg"
     },
     {
         id: "photo-3",
         title: "Photo 3",
-        src: "images/photo3.jpg"
+        src: "images/photo3.jpeg"
     }
 ];
 
